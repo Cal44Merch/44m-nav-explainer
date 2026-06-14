@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Does the Cotton &amp; Canvas page earn a link in the Bags menu?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#ffffff; --ink:#1d1d1f; --ink-soft:#3a3a3d;
+    --ink-quiet:#6e6e73; --ink-faint:#9a958a; --line:#e4e1d8; --line-soft:#efece4;
+    --blue:#0071e3; --blue-soft:#eaf2fd; --green:#1f8a3b; --green-soft:#e7f4eb;
+    --red:#c8372d; --red-soft:#fbeae8; --amber:#9a6a00; --amber-soft:#fbf0d4;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    line-height:1.62; -webkit-font-smoothing:antialiased; padding:44px 18px 80px;}
+  .card{max-width:920px; margin:0 auto; background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); box-shadow:0 24px 60px rgba(0,0,0,0.07); padding:52px 58px 56px;}
+  .eyebrow{font-size:12.5px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-faint); margin:0 0 14px;}
+  h1{font-size:32px; line-height:1.2; font-weight:800; letter-spacing:-.022em; margin:0 0 16px;}
+  .bluf{font-size:18.5px; line-height:1.55; color:var(--ink-soft); margin:0;}
+  .bluf b{color:var(--ink); font-weight:600;}
+  .verdict{margin:22px 0 0; padding:16px 20px; border-radius:12px; background:var(--green-soft); border:1px solid #c5e6cf; font-size:16px;}
+  .verdict b{font-weight:700;}
+  .rule{height:1px; background:var(--line); border:0; margin:42px 0;}
+  h2{font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); margin:0 0 6px;}
+  .sec-lead{font-size:20px; font-weight:700; letter-spacing:-.012em; margin:0 0 16px; color:var(--ink);}
+  p{margin:0 0 14px;}
+  .q{font-size:20px; font-weight:700; text-align:center; margin:6px auto 4px; max-width:660px; letter-spacing:-.01em;}
+  .qs{text-align:center; color:var(--ink-quiet); font-size:15px; margin:0 0 24px;}
+
+  /* mega-menu mockup */
+  .nav{border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:0 8px 24px rgba(0,0,0,.05);}
+  .nav-bar{display:flex; gap:2px; background:#1d1d1f; padding:0 10px; flex-wrap:wrap;}
+  .nav-bar span{color:#cfcfcf; font-size:12.5px; font-weight:500; padding:11px 11px;}
+  .nav-bar span.active{color:#fff; font-weight:700; box-shadow:inset 0 -3px 0 var(--blue);}
+  .nav-bar span.showall{color:#fff; font-weight:700;}
+  .flyout{background:#f2efe9; padding:24px 26px 26px;}
+  .flyout-title{font-size:18px; font-weight:800; letter-spacing:-.01em; margin:0 0 18px; display:flex; align-items:center; gap:8px;}
+  .cols{display:grid; grid-template-columns:repeat(5,1fr); gap:18px;}
+  .col h4{font-size:11.5px; font-weight:700; letter-spacing:.05em; color:#1d1d1f; margin:0 0 9px; border-bottom:1px solid #d7d2c7; padding-bottom:7px;}
+  .col a{display:block; font-size:13.5px; color:#33333a; text-decoration:none; margin:0 0 8px; font-weight:600;}
+  .col a.sub{color:#a09a8d; font-weight:500; padding-left:12px; border-left:2px solid #d7d2c7; margin-left:1px;}
+  .col a.flag-blue{color:var(--blue);}
+  .tagline{display:inline-block; font-size:10.5px; font-weight:700; letter-spacing:.03em; padding:2px 7px; border-radius:20px; vertical-align:middle;}
+  .t-cat{background:#1d1d1f; color:#fff;} .t-grp{background:#ddd7ca; color:#5a5448;} .t-sub{background:var(--blue-soft); color:var(--blue);}
+  .legend{display:flex; gap:20px; flex-wrap:wrap; margin:14px 2px 0; font-size:13px; color:var(--ink-quiet);}
+  .legend b{color:var(--ink-soft);}
+
+  /* ladder */
+  .ladder{display:grid; grid-template-columns:1fr; gap:10px;}
+  .rung{display:grid; grid-template-columns:120px 1fr auto; gap:16px; align-items:center; border:1px solid var(--line); border-radius:12px; padding:15px 18px; background:#fcfbf8;}
+  .rung .lvl{font-weight:700; font-size:14px;}
+  .rung .desc{font-size:14px; color:var(--ink-quiet);}
+  .rung .mark{font-size:13px; font-weight:700; padding:4px 11px; border-radius:20px; white-space:nowrap;}
+  .m-no{background:var(--red-soft); color:var(--red);} .m-yes{background:var(--green-soft); color:var(--green);} .m-mid{background:var(--amber-soft); color:var(--amber);}
+
+  /* gate checklist */
+  .gate{border:1px solid var(--line); border-radius:14px; overflow:hidden;}
+  .gate-row{display:grid; grid-template-columns:44px 1fr 110px; gap:14px; align-items:center; padding:16px 18px; border-bottom:1px solid var(--line-soft);}
+  .gate-row:last-child{border-bottom:0;}
+  .gate-row .n{width:30px; height:30px; border-radius:50%; background:#1d1d1f; color:#fff; font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center;}
+  .gate-row .txt{font-size:14.5px; color:var(--ink-soft);} .gate-row .txt b{color:var(--ink);}
+  .gate-row .res{font-size:13px; font-weight:700; padding:5px 10px; border-radius:20px; text-align:center;}
+  .pass{background:var(--green-soft); color:var(--green);} .watch{background:var(--amber-soft); color:var(--amber);}
+  .gate-foot{padding:15px 18px; background:#fcfbf8; font-size:14px; color:var(--ink-soft);}
+
+  .callout{border-left:3px solid var(--amber); background:var(--amber-soft); padding:14px 18px; border-radius:0 10px 10px 0; margin:0 0 14px; font-size:14.5px;}
+  .callout b{font-weight:700;}
+
+  /* before/after */
+  .ba{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .ba .box{border:1px solid var(--line); border-radius:12px; padding:16px 18px; background:#fcfbf8;}
+  .ba .lab{font-size:11.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; margin:0 0 10px;}
+  .ba .bad{color:var(--red);} .ba .good{color:var(--green);}
+  .ba a{display:block; font-size:14px; font-weight:600; color:#33333a; text-decoration:none; margin-bottom:7px;}
+  .ba a.sub{color:#a09a8d; padding-left:12px; border-left:2px solid #d7d2c7; font-weight:500;}
+  .ba a.scoped{color:#33333a; font-weight:600;}
+  .ba .note{font-size:12.5px; color:var(--ink-quiet); margin:8px 0 0;}
+
+  /* decision */
+  .opt{border:1px solid var(--line); border-radius:12px; padding:17px 20px; margin:0 0 11px; background:#fff;}
+  .opt.rec{border-color:#bfe0c8; background:var(--green-soft);}
+  .opt .ot{font-weight:700; font-size:15.5px; margin:0 0 5px; display:flex; align-items:center; gap:10px;}
+  .tag{font-size:10.5px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; color:#fff; background:var(--green); padding:2px 8px; border-radius:20px;}
+  .opt p{margin:0; font-size:14px; color:var(--ink-quiet);}
+  details{margin-top:24px; border:1px solid var(--line); border-radius:12px; background:#fcfbf8;}
+  summary{cursor:pointer; padding:14px 20px; font-weight:600; font-size:14px; color:var(--ink-soft);}
+  details[open] summary{border-bottom:1px solid var(--line);}
+  .dbody{padding:14px 20px 18px; font-size:13.5px; color:var(--ink-quiet);}
+  .dbody li{margin:0 0 8px;} .dbody b{color:var(--ink-soft);}
+  @media(max-width:760px){.card{padding:34px 22px;} .cols{grid-template-columns:repeat(2,1fr);} .ba,.ladder .rung{grid-template-columns:1fr;} .ba{grid-template-columns:1fr;} h1{font-size:26px;}}
+</style>
+</head>
+<body>
+<div class="card">
+  <p class="eyebrow">FortyFour Merchandise · nav decision · for both cofounders</p>
+  <h1>Does "Cotton &amp; Canvas Totes" earn a link in the Bags menu?</h1>
+  <p class="bluf">The page itself is settled — it has the search volume and ad spend, so it exists. The live question is narrower than "nav bar yes/no": <b>should that page also appear as a link inside the Bags flyout, under All Tote Bags?</b> This is the right altitude to be debating — it's not the top-bar mistake. It's the legitimate middle ground, and it has a clear test.</p>
+  <div class="verdict"><b>Verdict: yes — with conditions.</b> A flyout link for a high-demand variant is fine. Cotton &amp; Canvas passes the test. The real risk isn't this one link — it's the precedent: if "earns a page" auto-means "earns a link," every material (jute, non-woven, eco, RPET) lines up next, and the menu bloats. Gate it.</p>
+
+  <hr class="rule" />
+
+  <h2>Step 1 · Your actual structure</h2>
+  <p class="sec-lead">Three levels, and the menu only shows two of them.</p>
+  <div class="nav">
+    <div class="nav-bar">
+      <span class="showall">Show All</span><span class="active">Bags</span><span>Drinkware</span><span>Apparel</span><span>Pens &amp; Writing</span><span>Tech</span><span>Office &amp; Awards</span><span>Events &amp; Trade Shows</span><span>Wellness &amp; Safety</span><span>Outdoor &amp; Leisure</span><span>Stationery</span>
+    </div>
+    <div class="flyout">
+      <p class="flyout-title">→ ALL BAGS</p>
+      <div class="cols">
+        <div class="col"><h4>BACKPACKS &amp; SPORT</h4><a href="#">Backpacks</a><a href="#">Drawstring Sports Packs</a></div>
+        <div class="col"><h4>EVERYDAY CARRY</h4><a href="#">Fanny Packs &amp; Crossbody</a><a href="#">Pouches &amp; Accessories</a></div>
+        <div class="col"><h4>RETAIL &amp; EVENTS</h4><a href="#">Paper Bags</a></div>
+        <div class="col"><h4>TOTE BAGS</h4><a href="#">All Tote Bags</a><a href="#" class="sub">Tote Bags – Cotton &amp; Canvas</a></div>
+        <div class="col"><h4>WORK &amp; TRAVEL</h4><a href="#">Duffel Bags</a><a href="#">Messenger &amp; Briefcase Bags</a><a href="#">Travel &amp; Toiletry Bags</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="legend">
+    <span><span class="tagline t-cat">CATEGORY</span> &nbsp;Bags — a top-bar entry</span>
+    <span><span class="tagline t-grp">COLUMN HEADER</span> &nbsp;grey, text-only, never a link</span>
+    <span><span class="tagline t-sub">THE QUESTION</span> &nbsp;the indented Cotton &amp; Canvas link</span>
+  </div>
+  <p style="margin-top:16px; font-size:14.5px; color:var(--ink-quiet);">In the catalog data it's <b>Bags › Tote Bags (193 products) › Tote Bags – Cotton &amp; Canvas (66 products)</b>. "All Tote Bags" is the hub page; "Cotton &amp; Canvas" is a <b>material slice</b> of it — 66 of those 193.</p>
+
+  <hr class="rule" />
+
+  <h2>Step 2 · The principle, at the right altitude</h2>
+  <p class="sec-lead">"Deserves a page" and "deserves a menu link" are different rungs. A page can exist without ever being a menu link — Google and your ads still land people on it.</p>
+  <div class="ladder">
+    <div class="rung"><div class="lvl">Top nav bar</div><div class="desc">"Cotton &amp; Canvas" as its own top-bar item, next to Bags / Drinkware.</div><div class="mark m-no">Wrong — never</div></div>
+    <div class="rung"><div class="lvl">Flyout link</div><div class="desc">A link inside the Bags menu, under All Tote Bags. <b>This is what's on the table.</b></div><div class="mark m-mid">OK if it passes the gate</div></div>
+    <div class="rung"><div class="lvl">Page + filter only</div><div class="desc">The page exists, reachable via the Material filter + a link in the Tote Bags page body. No menu slot.</div><div class="mark m-yes">Always fine</div></div>
+  </div>
+  <p style="margin-top:16px; font-size:14.5px; color:var(--ink-quiet);">The page lives on rung 3 no matter what. The only decision is whether it <i>also</i> earns a spot on rung 2.</p>
+
+  <hr class="rule" />
+
+  <h2>Step 3 · The gate — does this page earn the flyout link?</h2>
+  <p class="sec-lead">Four checks. All must pass. Cotton &amp; Canvas clears the gate.</p>
+  <div class="gate">
+    <div class="gate-row"><div class="n">1</div><div class="txt"><b>Real external demand</b> — proven SEO volume and/or active ad spend on that exact term.</div><div class="res pass">PASS</div></div>
+    <div class="gate-row"><div class="n">2</div><div class="txt"><b>Enough products</b> — above the sparse line (~10–30). Cotton &amp; Canvas has 66.</div><div class="res pass">PASS</div></div>
+    <div class="gate-row"><div class="n">3</div><div class="txt"><b>Lands on a pre-filtered list, filters intact</b> — "Tote Bags, filtered to Cotton &amp; Canvas," not a sealed-off 66-product silo. Lets them compare across all 193.</div><div class="res pass">BUILD IT THIS WAY</div></div>
+    <div class="gate-row"><div class="n">4</div><div class="txt"><b>Not every sibling</b> — promote at most the 1–2 standout materials. Don't then add jute, non-woven, eco, RPET as their own links.</div><div class="res watch">WATCH THIS</div></div>
+  </div>
+  <p class="gate-foot">Fail any check → the page still exists, still ranks, still works for ads, reachable by the Material filter — just no menu link. Check 4 is the one that bites later, not today.</p>
+
+  <hr class="rule" />
+
+  <h2>Step 4 · The trap to avoid</h2>
+  <p class="sec-lead">"Earns a page → earns a link" is the rule that bloats the menu.</p>
+  <div class="callout"><b>Material is one attribute with many values.</b> Cotton &amp; canvas, jute, non-woven, RPET, recycled, organic... If each "earns a page so it earns a link," the Tote Bags column becomes a wall of materials — and the same logic then hits Drinkware (steel/ceramic/glass/bamboo), Apparel, Tech. The flyout turns into a spreadsheet. The fix is to treat the <b>Material filter</b> as the default way to reach any material, and treat a menu link as a rare promotion for the standout value only.</p>
+
+  <h2 style="margin-top:34px;">Step 5 · One presentation fix</h2>
+  <p class="sec-lead">If it gets a link — make it a flat, fully-named sibling, not an indented child.</p>
+  <div class="ba">
+    <div class="box">
+      <p class="lab bad">✗ NOW — indented under All Tote Bags</p>
+      <a href="#">All Tote Bags</a>
+      <a href="#" class="sub">Tote Bags – Cotton &amp; Canvas</a>
+      <p class="note">Indentation implies it's a child of the hub. It isn't — it's a peer slice. The fake hierarchy makes people hesitate (Baymard).</p>
+    </div>
+    <div class="box">
+      <p class="lab good">✓ BETTER — flat, scoped label</p>
+      <a href="#">All Tote Bags</a>
+      <a href="#" class="scoped">Cotton &amp; Canvas Totes</a>
+      <p class="note">"All Tote Bags" first as the view-all, then a plain sibling with a label that stands on its own. Scans faster.</p>
+    </div>
+  </div>
+
+  <hr class="rule" />
+
+  <h2>The decision — pick one</h2>
+  <div class="opt rec">
+    <p class="ot">Keep the link — fix the build to pass the gate <span class="tag">Recommended</span></p>
+    <p>Keep Cotton &amp; Canvas in the flyout, but: (a) link to a pre-filtered Tote Bags list with filters showing, not a silo; (b) flat scoped label "Cotton &amp; Canvas Totes," not indented; (c) commit to the gate so we don't add every other material next.</p>
+  </div>
+  <div class="opt">
+    <p class="ot">Drop the link — page + Material filter only</p>
+    <p>Cleanest menu. The page still exists, ranks, and takes ad traffic; people reach the material via the filter. Choose this if we'd rather keep the flyout strictly to product types.</p>
+  </div>
+  <div class="opt">
+    <p class="ot">Keep as-is (indented, links to a silo)</p>
+    <p>Not recommended. Works, but the indentation reads as false hierarchy and a siloed 66-product page blocks comparison across the full tote range.</p>
+  </div>
+
+  <details>
+    <summary>The rule for every future variant page (so we decide this once)</summary>
+    <div class="dbody">
+      <p>Adopt the 4-part gate as the standard for the whole catalog, not just totes:</p>
+      <ul>
+        <li><b>A page is cheap and automatic</b> — any term with real demand gets an indexable page. That's not in question.</li>
+        <li><b>A flyout link is earned</b> — only when all four checks pass: real demand · enough products · lands on a filtered list (not a silo) · not every sibling value.</li>
+        <li><b>The Material filter is the default reach</b> — a value doesn't need a menu link to be findable or rankable; the filter + a body link cover it.</li>
+        <li><b>Promote sparingly</b> — at most 1–2 standout values of any attribute get a link. The rest live in the filter.</li>
+      </ul>
+      <p>Backing: three independent expert panels (commerce / information-architecture, choice-psychology + tested UX, SEO + PPC). Full write-ups in the wiki: <i>"Why a page can deserve its own URL but NOT a nav-bar slot"</i> and <i>"44m mega-menu flyout-depth rule."</i> The nav structure + this gate are now captured in <code>references/merch/44m-nav-structure.md</code>.</p>
+    </div>
+  </details>
+</div>
+</body>
+</html>
